@@ -410,8 +410,7 @@ button {
         height: auto;
         display: grid;
         grid-template-columns: 1fr;
-        padding-left: 16px;
-        padding-right: 16px;
+        justify-items: center;
         padding-bottom: 9px;
     }
 
