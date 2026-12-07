@@ -31,40 +31,41 @@ button {
     z-index: 2;
 }
 
-.header-star__mobile,
-.header-star__mob-small-ghost,
-.header-star__mob,
-.header-star__mob-ghost,
-.header-star__mob-small {
+/* Мобильные звёзды скрыты на десктопе */
+.header__star-mobile,
+.header__star-mob-small-ghost,
+.header__star-mob,
+.header__star-mob-ghost,
+.header__star-mob-small {
     display: none;
 }
 
-.header-star__big {
+.header__star-big {
     position: absolute;
     z-index: -1;
     right: 0;
     top: 0;
 }
 
-.header-star__main {
+.header__star-main {
     position: absolute;
     top: 94px;
     left: 63px;
 }
 
-.header-star__small-ghost {
+.header__star-small-ghost {
     position: absolute;
     top: 69px;
     left: 156px;
 }
 
-.header-star__big-ghost {
+.header__star-big-ghost {
     position: absolute;
     top: 568px;
     left: 1013px;
 }
 
-.header-star__small {
+.header__star-small {
     position: absolute;
     top: 538px;
     left: 948px;
@@ -121,19 +122,19 @@ button {
     position: relative;
 }
 
-.nav-star__big {
+.nav-section__star-big {
     position: absolute;
     right: 0;
     top: 77px;
 }
 
-.nav-star__small-ghost {
+.nav-section__star-small-ghost {
     position: absolute;
     left: 25px;
     top: 770px;
 }
 
-.nav-star__ghost {
+.nav-section__star-ghost {
     position: absolute;
     left: 40px;
     top: 822px;
@@ -243,25 +244,25 @@ button {
     padding-top: 46px;
 }
 
-.game-star__small {
+.game-section__star-small {
     position: absolute;
     left: 1280px;
     top: 47px;
 }
 
-.game-star__ghost-big {
+.game-section__star-ghost-big {
     position: absolute;
     left: 1330px;
     top: 84px;
 }
 
-.game-star__ghost-down {
+.game-section__star-ghost-down {
     position: absolute;
     left: 1319px;
     top: 3326px;
 }
 
-.game-star__ghost-small-down {
+.game-section__star-ghost-small-down {
     position: absolute;
     left: 1249px;
     top: 3414px;
@@ -357,56 +358,58 @@ button {
     }
 
     /* Позиции мобильных звёзд */
-    .header-star__mobile {
+    .header__star-mobile {
         position: absolute;
         right: 0;
         top: 0;
     }
 
-    .header-star__mob {
+    .header__star-mob {
         position: absolute;
         left: 37px;
         top: 97px;
     }
 
-    .header-star__mob-small-ghost {
+    .header__star-mob-small-ghost {
         position: absolute;
         left: 91px;
         top: 64px;
     }
 
-    .header-star__mob-small {
+    .header__star-mob-small {
         position: absolute;
         left: 272px;
         top: 557px;
     }
 
-    .header-star__mob-ghost {
+    .header__star-mob-ghost {
         position: absolute;
         left: 303px;
         top: 580px;
     }
 
-    .header-star__big,
-    .header-star__main,
-    .header-star__small-ghost,
-    .header-star__big-ghost,
-    .header-star__small,
-    .nav-star__big,
-    .nav-star__small-ghost,
-    .nav-star__ghost,
-    .game-star__small,
-    .game-star__ghost-big,
-    .game-star__ghost-down,
-    .game-star__ghost-small-down {
+    /* Десктопные звёзды скрыты на мобильных */
+    .header__star-big,
+    .header__star-main,
+    .header__star-small-ghost,
+    .header__star-big-ghost,
+    .header__star-small,
+    .nav-section__star-big,
+    .nav-section__star-small-ghost,
+    .nav-section__star-ghost,
+    .game-section__star-small,
+    .game-section__star-ghost-big,
+    .game-section__star-ghost-down,
+    .game-section__star-ghost-small-down {
         display: none;
     }
 
-    .header-star__mobile,
-    .header-star__mob-small-ghost,
-    .header-star__mob,
-    .header-star__mob-ghost,
-    .header-star__mob-small {
+    /* Мобильные звёзды показаны */
+    .header__star-mobile,
+    .header__star-mob-small-ghost,
+    .header__star-mob,
+    .header__star-mob-ghost,
+    .header__star-mob-small {
         display: block;
     }
 
@@ -498,3 +501,4 @@ button {
         padding-bottom: 0px;
     }
 }
+
