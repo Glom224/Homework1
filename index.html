@@ -166,7 +166,7 @@
             <div class="game-section__box">
                 <h1 class="game-section__card-title">Простая <br> викторина</h1>
                 <p class="game-section__description">Отвечай на вопросы викторины <br> с вариантами ответов.</p>
-                <button class="game-section__button">Играть!</button>
+                <button class="game-section__button" onclick="startQuiz()">Играть!</button>
             </div>
             <img src="img1/card__image-victoryne.svg" alt="Простая викторина">
         </article>
@@ -180,12 +180,18 @@
             </div>
         </article>
 
+        <div id="popup" style="display:none;">
+        <h2>Викторина</h2>
+        <div id="popupContent"></div>
+
+    </div>
+
     </section>
 
     <footer class="footer">
         <h1 class="footer__title">Все права защищены.</h1>
     </footer>
+    <script src="move.js"></script>
 </body>
-
 
 </html>

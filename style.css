@@ -31,7 +31,6 @@ button {
     z-index: 2;
 }
 
-/* Мобильные звёзды скрыты на десктопе */
 .header__star-mobile,
 .header__star-mob-small-ghost,
 .header__star-mob,
@@ -323,6 +322,36 @@ button {
     line-height: 100%;
 }
 
+#popup {
+     font-family: "Montserrat", sans-serif;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    padding: 20px;
+    border: 1px solid #000;
+    z-index: 1000;
+    width: 400px; 
+    max-width: 100%; 
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 30px;
+    transition: opacity 0.3s ease-in-out;
+    padding-left: 2%;
+}
+
+#popup h2 {
+    padding-left: 30%;
+    margin-top: 4%;
+    margin-bottom: 5%;
+}
+
+#popup ul li {
+    margin: 10px 0;
+    cursor: pointer;
+    font-weight: bold;
+}
+
 .footer {
     background-image: url(img1/footer-background.svg);
     width: 100%;
@@ -357,7 +386,6 @@ button {
         text-align: center;
     }
 
-    /* Позиции мобильных звёзд */
     .header__star-mobile {
         position: absolute;
         right: 0;
@@ -388,7 +416,6 @@ button {
         top: 580px;
     }
 
-    /* Десктопные звёзды скрыты на мобильных */
     .header__star-big,
     .header__star-main,
     .header__star-small-ghost,
@@ -404,7 +431,6 @@ button {
         display: none;
     }
 
-    /* Мобильные звёзды показаны */
     .header__star-mobile,
     .header__star-mob-small-ghost,
     .header__star-mob,
@@ -489,6 +515,22 @@ button {
         width: 285px;
         height: 55px;
         margin-left: -20px;
+    }
+
+    #popup {
+        width: auto;
+    }
+
+    #popup h2 {
+        padding-left: 0;
+        margin-top: 4%;
+        margin-bottom: 5%;
+    }
+
+    #popup ul li {
+        margin: 5px 0;
+        cursor: pointer;
+        font-weight: bold;
     }
 
     .footer {
