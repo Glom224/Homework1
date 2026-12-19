@@ -62,15 +62,10 @@ function checkAnswer(event) {
         document.getElementById('popup').style.display = 'block';
         displayQuestion();
     } else {
-        closePopup();
         showResult();
         currentQuestion = 0; 
         correctAnswers = 0; 
     }
-}
-
-function closePopup() {
-    document.getElementById('popup').style.display = 'none';
 }
 
 function showResult() {
@@ -79,4 +74,16 @@ function showResult() {
         <p>Вы ответили правильно на ${correctAnswers} вопросов из ${totalQuestions}</p>
     `;
     document.getElementById('popup').style.display = 'block';
+
+    document.getElementById('popup').addEventListener('click', function(event) {
+        if (event.target === this) {
+            closePopup();
+        }
+    });
+}
+
+function closePopup() {
+    document.getElementById('popup').style.display = 'none';
+    currentQuestion = 0; 
+    correctAnswers = 0; 
 }
