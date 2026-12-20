@@ -1,89 +1,101 @@
 
-const quizData = [
-    {
-        question: "Какого цвета небо ?",
-        options: ["Красный", "Синий", "Зеленый"],
-        correctAnswer: 1 
-    },
-    {
+(function () {
+  "use strict";
+
+  function bindPlay(cardId, handler) {
+    var card = document.getElementById(cardId);
+    if (!card) return;
+    var btn = card.querySelector(".game-section__button");
+    if (btn) btn.addEventListener("click", handler);
+  }
+
+  // Угадай число (id="number")
+  bindPlay("number", function () {
+    var secret = Math.floor(Math.random() * 100) + 1;
+    var attempts = 0;
+    while (true) {
+      var input = prompt("Угадайте число от 1 до 100");
+      if (input === null) return;
+      var n = parseInt(input, 10);
+      if (isNaN(n)) {
+        alert("Введите целое число.");
+        continue;
+      }
+      attempts++;
+      if (n === secret) {
+        alert("Поздравляю! Угадано за " + attempts + " попыток.");
+        return;
+      }
+      alert("Загаданное число " + (n < secret ? "больше" : "меньше") + ".");
+    }
+  });
+
+  // Простая арифметика (id="mate")
+  bindPlay("mate", function () {
+    var opIndex = Math.floor(Math.random() * 4);
+    var b = Math.floor(Math.random() * 12) + 1;
+    var a, answer, sym;
+    if (opIndex === 0) {
+      sym = "+";
+      a = Math.floor(Math.random() * 20) + 1;
+      answer = a + b;
+    } else if (opIndex === 1) {
+      sym = "-";
+      a = Math.floor(Math.random() * 20) + 1;
+      answer = a - b;
+    } else if (opIndex === 2) {
+      sym = "*";
+      a = Math.floor(Math.random() * 10) + 1;
+      answer = a * b;
+    } else {
+      sym = "/";
+      a = b * (Math.floor(Math.random() * 10) + 1);
+      answer = a / b;
+    }
+    var user = prompt(a + " " + sym + " " + b + " = ?");
+    if (user === null) return;
+    alert(parseFloat(user) === answer ? "Верно!" : "Ошибка. Правильный ответ: " + answer);
+  });
+
+  // Переверни текст (id="words")
+  bindPlay("words", function () {
+    var text = prompt("Введите текст, который нужно перевернуть:");
+    if (text === null) return;
+    var reversed = text.split("").reverse().join("");
+    alert("Перевернутый текст:\n" + reversed);
+  });
+
+  // Викторина (id="victoryne")
+  bindPlay("victoryne", function () {
+    const quiz = [
+      {
+        question: "Какой цвет небо?",
+        options: ["1. Красный", "2. Синий", "3. Зеленый"],
+        correctAnswer: 2
+      },
+      {
         question: "Сколько дней в неделе?",
-        options: ["Шесть", "Семь", "Восемь"],
-        correctAnswer: 1
-    },
-    {
+        options: ["1. Шесть", "2. Семь", "3. Восемь"],
+        correctAnswer: 2
+      },
+      {
         question: "Сколько у человека пальцев на одной руке?",
-        options: ["Четыре", "Пять", "Шесть"],
-        correctAnswer: 1
+        options: ["1. Четыре", "2. Пять", "3. Шесть"],
+        correctAnswer: 2
+      }
+    ];
+    var score = 0;
+    for (var i = 0; i < quiz.length; i++) {
+      var q = quiz[i];
+      var promptText = q.question + "\n" + q.options.join("\n") + "\n\nВведите номер ответа:";
+      var input = prompt(promptText);
+      if (input === null) {
+        alert("Викторина прервалась. Правильных ответов: " + score);
+        return;
+      }
+      var answer = parseInt(input.trim(), 10);
+      if (answer === q.correctAnswer) score++;
     }
-];
-
-let currentQuestion = 0;
-let totalQuestions = quizData.length;
-let correctAnswers = 0;
-
-function startQuiz() {
-    displayQuestion();
-    document.getElementById('popup').style.display = 'block';
-}
-
-function displayQuestion() {
-    const questionContainer = document.createElement('div');
-    questionContainer.innerHTML = `
-        <h3>${quizData[currentQuestion].question}</h3>
-        <ul>
-            ${quizData[currentQuestion].options.map((option, idx) => `<li>${option}</li>`).join('')}
-        </ul>
-    `;
-
-    document.getElementById('popupContent').appendChild(questionContainer);
-
-    const options = document.querySelectorAll('#popup ul li');
-    options.forEach(option => {
-        option.addEventListener('click', checkAnswer);
-    });
-}
-
-function checkAnswer(event) {
-    const userAnswer = event.target.textContent.trim();
-    const correctAnswer = quizData[currentQuestion].options[quizData[currentQuestion].correctAnswer];
-
-    if (userAnswer === correctAnswer) {
-        alert('Правильно!');
-        correctAnswers++;
-    } else {
-        alert('Неправильно! Правильный ответ: ' + correctAnswer);
-    }
-
-    document.getElementById('popupContent').innerHTML = '';
-    
-    currentQuestion++;
-
-    if (currentQuestion < totalQuestions) {
-        document.getElementById('popup').style.display = 'block';
-        displayQuestion();
-    } else {
-        showResult();
-        currentQuestion = 0; 
-        correctAnswers = 0; 
-    }
-}
-
-function showResult() {
-    document.getElementById('popup').innerHTML = `
-        <h2>Результат:</h2>
-        <p>Вы ответили правильно на ${correctAnswers} вопросов из ${totalQuestions}</p>
-    `;
-    document.getElementById('popup').style.display = 'block';
-
-    document.getElementById('popup').addEventListener('click', function(event) {
-        if (event.target === this) {
-            closePopup();
-        }
-    });
-}
-
-function closePopup() {
-    document.getElementById('popup').style.display = 'none';
-    currentQuestion = 0; 
-    correctAnswers = 0; 
-}
+    alert("Викторина завершена! Правильных ответов: " + score + " из " + quiz.length);
+  });
+})();
