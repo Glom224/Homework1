@@ -99,3 +99,34 @@
     alert("Викторина завершена! Правильных ответов: " + score + " из " + quiz.length);
   });
 })();
+
+// Камень, ножницы, бумага (id="stone")
+const options = ["камень", "ножницы", "бумага"];
+
+document.getElementById("stone").addEventListener("click", () => {
+  const userChoice = prompt("Выберите: камень, ножницы или бумага")?.trim().toLowerCase();
+
+  if (!options.includes(userChoice)) {
+    alert("Неверный выбор. Введите «камень», «ножницы» или «бумага».");
+    return;
+  }
+
+  const computerChoice = options[Math.floor(Math.random() * options.length)];
+
+  let result;
+  if (userChoice === computerChoice) {
+    result = "ничья";
+  } else if (
+    (userChoice === "камень" && computerChoice === "ножницы") ||
+    (userChoice === "ножницы" && computerChoice === "бумага") ||
+    (userChoice === "бумага" && computerChoice === "камень")
+  ) {
+    result = "победа";
+  } else {
+    result = "поражение";
+  }
+
+  alert(
+    `Ваш выбор: ${userChoice}\nВыбор компьютера: ${computerChoice}\nРезультат: ${result}`
+  );
+});
